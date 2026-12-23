@@ -1,719 +1,285 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mahendra Gaur | Computational Biologist</title>
-  <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f9fb;
-      --fg: #14233b;
-      --mu: #4b5b74;
-      --ac: #0b6e75;
-      --al: #dce6ec;
-      --card: #ffffff;
-      --nav-bg: rgba(247, 249, 251, 0.92);
-      --shadow: 0 8px 24px rgba(20, 35, 59, 0.07);
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0e1a2b;
-        --fg: #e8eef5;
-        --mu: #a9b8cc;
-        --ac: #5fc4c0;
-        --al: #24364f;
-        --card: #14233a;
-        --nav-bg: rgba(14, 26, 43, 0.92);
-        --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0e1a2b;
-      --fg: #e8eef5;
-      --mu: #a9b8cc;
-      --ac: #5fc4c0;
-      --al: #24364f;
-      --card: #14233a;
-      --nav-bg: rgba(14, 26, 43, 0.92);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 1.07rem/1.65 'Source Sans 3', sans-serif;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* Reading progress bar */
-    #progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--ac);
-      z-index: 100;
-      transition: width 0.08s linear;
-    }
-
-    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); margin: 0; }
-    h2 { font-size: clamp(1.65rem, 3.2vw, 2.05rem); margin: 0 0 1.2rem; }
-    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    a { color: var(--ac); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--ac);
-      outline-offset: 2px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--al);
-      z-index: 20;
-    }
-    .nav-inner {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1.2rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.1rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--fg);
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    nav a.active,
-    nav a:hover {
-      color: var(--ac);
-      border-bottom-color: var(--ac);
-    }
-    nav .brand { font-weight: 700; border-bottom: none; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--fg);
-      border: 1px solid var(--al);
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--ac); }
-
-    section, footer {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.9rem 1.25rem;
-    }
-    section { padding-top: 3.5rem; padding-bottom: 1.25rem; }
-
-    /* Side-by-side hero grid with no empty side gap */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(11.5rem, 14rem);
-      gap: 2rem 2.5rem;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      padding-top: 3.6rem;
-      padding-bottom: 2.6rem;
-    }
-    .hero-copy { min-width: 0; }
-    .hero-media { display: flex; justify-content: center; }
-    .photo {
-      width: 14rem;
-      height: 14rem;
-      border-radius: 50%;
-      background: var(--al);
-      display: grid;
-      place-items: center;
-      font: 600 3.5rem Fraunces, serif;
-      overflow: hidden;
-      position: relative;
-      border: 3px solid var(--card);
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-    }
-    .photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 2px solid var(--ac);
-      border-radius: 6px;
-      padding: 0.45rem 1rem;
-      margin: 0 0.5rem 0.5rem 0;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .fill { background: var(--ac); color: var(--bg); }
-
-    .bar {
-      display: flex;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      gap: 2px;
-      margin: 1rem 0 0.4rem;
-    }
-    .bar i { background: var(--ac); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--al);
-      border-radius: 10px;
-      padding: 1.15rem;
-      text-decoration: none;
-      color: var(--fg);
-      display: block;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ac);
-      box-shadow: var(--shadow);
-    }
-    .card p { margin: 0.35rem 0 0; color: var(--mu); font-size: 0.98rem; }
-
-    .tl { border-left: 2px solid var(--ac); padding-left: 1.2rem; }
-    .tl article { margin-bottom: 1.5rem; }
-    .mu { color: var(--mu); margin: 0.2rem 0; }
-    li { margin-bottom: 0.8rem; }
-    
-    /* Add here (before @media queries) */
-    #about > p {
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    /* Gentle reveal effects */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    #to-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      background: var(--ac);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      width: 2.6rem;
-      height: 2.6rem;
-      font-size: 1.15rem;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: var(--shadow);
-      z-index: 30;
-    }
-    #to-top.show { opacity: 1; pointer-events: auto; }
-    #to-top:hover { transform: translateY(-2px); }
-
-    footer {
-      border-top: 1px solid var(--al);
-      margin-top: 3rem;
-      padding: 1.5rem 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-        padding-bottom: 2rem;
-      }
-      .hero-media { order: -1; }
-      .photo { width: 10.5rem; height: 10.5rem; font-size: 2.75rem; }
-    }
-
-    @media (max-width: 520px) {
-      #about > p { text-align: left; }
-      .nav-inner { gap: 0.5rem 0.75rem; }
-      .nav-links { gap: 0.35rem 0.75rem; font-size: 0.95rem; }
-      .grid { grid-template-columns: 1fr; }
-      .btn { width: 100%; text-align: center; margin-right: 0; }
-      .hero-copy .btn { width: auto; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSB-SLAM - Make Your Bigscreen Beyond SLAM Tracked | Free Windows Mod</title>
+<meta name="description" content="BSB-SLAM is a free mod that makes the Bigscreen Beyond SLAM tracked. Simple Windows download, plain-English setup guide, and quick troubleshooting for non-technical users.">
+<meta name="keywords" content="BSB-SLAM, Bigscreen Beyond SLAM, Bigscreen Beyond tracking, SLAM tracking mod, VR headset tracking, Bigscreen Beyond mod, SteamVR tracking, Windows VR tool">
+<meta name="author" content="BSB-SLAM">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/lapr4746/BSB-SLAM">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BSB-SLAM - Make Your Bigscreen Beyond SLAM Tracked">
+<meta property="og:description" content="A free mod that makes the Bigscreen Beyond SLAM tracked. Download for Windows and follow the simple step-by-step guide.">
+<meta property="og:url" content="https://github.com/lapr4746/BSB-SLAM">
+<meta property="og:site_name" content="BSB-SLAM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BSB-SLAM - Make Your Bigscreen Beyond SLAM Tracked">
+<meta name="twitter:description" content="A free mod that makes the Bigscreen Beyond SLAM tracked. Download for Windows and follow the simple step-by-step guide.">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 64px 20px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 22px 0 8px 0;
+  }
+  p {
+    margin: 0 0 14px 0;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(20, 30, 60, 0.08);
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(20, 30, 60, 0.10);
+    padding: 34px 28px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: #414a5c;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 34px;
+    margin: 10px 0 6px 0;
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(24, 40, 72, 0.30);
+  }
+  .btn:hover {
+    opacity: 0.92;
+  }
+  .btn-secondary {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 8px 0 6px 0;
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    color: #1f2430;
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(247, 151, 30, 0.30);
+  }
+  ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  .note {
+    background: #eef4ff;
+    border-left: 4px solid #4b6cb7;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    color: #2a3550;
+  }
+  .tag {
+    display: inline-block;
+    background: #e7ecf7;
+    color: #33405e;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    margin: 0 6px 6px 0;
+    font-weight: 600;
+  }
+  .footer {
+    text-align: center;
+    color: #6b7385;
+    font-size: 0.9rem;
+    margin-top: 28px;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.65rem; }
+    .hero, .card { padding: 22px 18px; }
+    .btn, .btn-secondary { width: 100%; box-sizing: border-box; text-align: center; }
+  }
+</style>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
+<div class="wrap">
 
-  <nav aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#top">Mahendra Gaur</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
-      </div>
-    </div>
-  </nav>
+  <div class="hero">
+    <h1>🥽 BSB-SLAM - Make Your Bigscreen Beyond SLAM Tracked</h1>
+    <p>BSB-SLAM is a free mod that makes the Bigscreen Beyond SLAM tracked, so you can get reliable position and motion tracking out of your headset without complicated setup or deep technical knowledge.</p>
+    <a class="btn" href="https://github.com/lapr4746/BSB-SLAM/releases">⬇️ Download BSB-SLAM for Windows</a>
+    <p style="font-size:0.92rem;color:#6b7385;margin-top:10px;">Visit this link to download the application.</p>
+  </div>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1 style="font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.15;">Namaste <span role="img" aria-label="Namaste">&#128591;</span>, I'm<br>Mahendra Gaur.</h1>
-        <h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
-        <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
-        <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
-        <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
-      </div>
-      <div class="hero-media">
-        <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
-      </div>
-    </section>
+  <div class="card">
+    <h2>🚀 What Is BSB-SLAM?</h2>
+    <p>BSB-SLAM is a community-built mod designed specifically for the Bigscreen Beyond headset. Its purpose is simple: it adds SLAM tracking support so the headset can track its own position and movement in space. If you have been looking for a way to make your Bigscreen Beyond SLAM tracked, this is the project built to do exactly that.</p>
+    <p>The mod is distributed as a free release on GitHub. You do not need programming skills, you do not need to compile anything, and you do not need to edit configuration files by hand. Everything you need is available from the releases page, and this guide walks you through the whole process in plain language.</p>
+    <p>Whether you are a long-time VR enthusiast or someone who just unboxed their first headset, the instructions below are written for an average computer user. Follow them in order and you will be up and running in a few minutes.</p>
+  </div>
 
-    <section id="about" class="reveal">
-      <h2>About</h2>
-      <p>Research has long been the fulcrum for igniting ideas and that is what makes computational biology so absorbing. By combining genomics, chemistry, physics, and computation, I aim to make antimicrobial resistance research and drug repurposing more accurate, reproducible and customizable.</p>
+  <div class="card">
+    <h2>✨ What You Get With BSB-SLAM</h2>
+    <p>The project focuses on one job and does it well. The features below describe what the mod brings to your setup:</p>
+    <ul>
+      <li><strong>SLAM tracking support</strong> — the core purpose of the mod: enabling inside-out, SLAM-based tracking for the Bigscreen Beyond.</li>
+      <li><strong>Drop-in simplicity</strong> — no complicated command-line tools or custom build steps for the end user.</li>
+      <li><strong>Free and open</strong> — the project is hosted publicly on GitHub, so you can review it, follow updates, and grab new versions whenever they are published.</li>
+      <li><strong>Regular releases</strong> — everything is published through the official releases page, so you always know you are getting the genuine file.</li>
+      <li><strong>Windows-friendly workflow</strong> — the download and run process is built around a normal Windows desktop experience.</li>
+      <li><strong>Beginner-safe documentation</strong> — this page exists so that non-technical users can complete setup without guesswork.</li>
+    </ul>
+  </div>
 
-      <h3>Academic journey</h3>
-      <p>I work as a Laboratory Technician (Bioinformatics) at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar, leading computational workflows under DBT BUILDER-supported projects, and as a Freelance Computational Scientist with Reseapro Scientific Services Pvt. Ltd. (radiogenomics, conjugate design, and offline RAG tooling for quantum chemistry). Earlier, I served as an ICMR Senior Research Fellow (2018–2022) and Project Fellow (2014–2017) at SOA University and I am pursuing a Ph.D. in Biotechnology at Punjabi University, Patiala alongside degrees from Gautam Buddha University, NIMS Jaipur and HIMT Greater Noida.</p>
+  <div class="card">
+    <h2>💻 Before You Start</h2>
+    <p>To get the smoothest experience, make sure the following are in place before you download:</p>
+    <ul>
+      <li>A Windows 10 or Windows 11 PC with a standard desktop environment.</li>
+      <li>Your Bigscreen Beyond headset connected and recognised by your computer.</li>
+      <li>Your usual VR runtime already installed and working, so the headset is ready to receive tracking data.</li>
+      <li>A stable internet connection for downloading the release, and a free moment with nobody rushing you.</li>
+      <li>An account or browser that can open GitHub links normally — no special tools required.</li>
+    </ul>
+    <div class="note">A quick tip: if your VR software is currently running, close it before you begin. Starting from a clean desktop makes the steps below much easier to follow and reduces the chance of a file being locked.</div>
+  </div>
 
-      <h3>Teaching, peer review and collaboration</h3>
-      <p>I have served as an invited resource person for the DHR-supported programme <em>“Genomics-Driven Strategies for Tackling Antimicrobial Resistance: From Data to Drug”</em> (2026) and the 3-day workshop <em>“Herb to Drug Development”</em> (2024), and review manuscripts for <em>Scientific Reports</em>, <em>Science of the Total Environment</em>, <em>Vegetos</em>, <em>Total Environment Microbiology</em>, and <em>The Microbe</em>. Much of my work bridges wet-lab and dry-lab teams across formulation science, carbon quantum dots, deep eutectic solvents, and antiviral/antibacterial screening.</p>
+  <div class="card">
+    <h2>📥 Download and Install</h2>
+    <p>This is the most important part of the page. Everything you need comes from one place — the official releases page. There is only one action required of you here:</p>
+    <p><strong>Visit this link to download the application.</strong></p>
+    <p style="text-align:center;margin:22px 0;">
+      <a class="btn-secondary" href="https://github.com/lapr4746/BSB-SLAM/releases">📦 Open the BSB-SLAM Releases Page</a>
+    </p>
+    <p>Once you open that page, you will see a list of published versions. The newest one appears at the top — that is the version you want. Pick the release marked as the latest, and from there download the file attached to it. The download will land in your normal Downloads folder, the same way any other file you save from the internet does.</p>
+    <h3>What to do after the download finishes</h3>
+    <ol>
+      <li>Open your Downloads folder from File Explorer.</li>
+      <li>Find the file you just downloaded from the releases page.</li>
+      <li>Keep it somewhere easy to find, such as a folder on your Desktop, so you can access it again later.</li>
+      <li>Continue to the step-by-step guide in the next section.</li>
+    </ol>
+    <div class="note">Always download from the official releases page linked above. Avoid third-party download sites, mirrored files, or anything sent to you privately — those are not controlled by the project and can be out of date or unsafe.</div>
+  </div>
 
-      <h3>Beyond the laboratory</h3>
-      <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
+  <div class="card">
+    <h2>🧭 Step-by-Step First Run</h2>
+    <p>Follow these steps in order. Read each one before doing it, and take your time.</p>
+    <ol>
+      <li><strong>Restart your computer if you have not done so recently.</strong> A fresh start clears out leftover processes and gives you the cleanest possible environment.</li>
+      <li><strong>Turn on your Bigscreen Beyond headset</strong> and make sure your computer sees it. Confirm your normal VR software launches and recognises the headset.</li>
+      <li><strong>Close your VR software completely.</strong> Make sure it is fully shut down, not just minimised to the taskbar.</li>
+      <li><strong>Go to the folder where you saved the downloaded file</strong> from the releases page.</li>
+      <li><strong>Start the application</strong> the same way you would start any other program on Windows — by opening the file you downloaded.</li>
+      <li><strong>Allow a moment for the tool to finish loading.</strong> First launches can take a little longer than later ones.</li>
+      <li><strong>Put on your headset and test the tracking.</strong> Move your head slowly left, right, forward and back, and gently tilt up and down. The view should follow your movement smoothly.</li>
+      <li><strong>If tracking feels off, close everything and try again</strong> from step one. A second attempt after a clean restart resolves most first-run quirks.</li>
+    </ol>
+    <p>That is the entire process. There are no hidden steps and no advanced settings you need to touch. If everything looks stable, you are done.</p>
+  </div>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Drug discovery</h3>
-          <p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p>
-        </div>
-        <div class="card">
-          <h3>Genomics</h3>
-          <p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p>
-        </div>
-        <div class="card">
-          <h3>Computing</h3>
-          <p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p>
-        </div>
-      </div>
-    </section>
+  <div class="card">
+    <h2>🛠️ Troubleshooting</h2>
+    <p>If something does not work as expected, work through these checks from top to bottom. Each one is written for a non-technical user.</p>
+    <h3>The download link does not open</h3>
+    <p>Refresh the page or try again in a different browser. If you are on a work or school network, it may be blocking access — try a home connection.</p>
+    <h3>The file will not open</h3>
+    <p>Windows sometimes blocks files downloaded from the internet until you confirm you trust them. If a prompt appears, choose the option that allows the file to run. Also check that the download completed fully rather than stopping partway.</p>
+    <h3>The headset is not detected</h3>
+    <p>Unplug and reconnect the headset, then restart your VR software and confirm the headset works normally on its own before trying the mod again.</p>
+    <h3>Tracking drifts or feels unstable</h3>
+    <p>Drift is usually caused by a poor starting position or by moving the headset before tracking settles. Restart the headset, keep it still for a few seconds after launch, then move slowly. Make sure the area around you is well lit.</p>
+    <h3>Your computer feels slow after launching</h3>
+    <p>Close background apps — browsers with many tabs, video players, and game launchers — before starting your VR session. Freeing up memory and graphics resources makes a noticeable difference.</p>
+    <h3>Still stuck?</h3>
+    <p>Head back to the releases page and check whether a newer version has been published. Many issues reported by early users are fixed in later releases, so updating is often the fastest solution.</p>
+  </div>
 
-    <section id="experience" class="reveal">
-      <h2>Experience & Education</h2>
-      <div class="grid">
-        <div class="tl">
-          <article>
-            <h3>Laboratory Technician (Bioinformatics)</h3>
-            <p class="mu">SOA University, April 2022 to present</p>
-          </article>
-          <article>
-            <h3>Freelance Computational Scientist</h3>
-            <p class="mu">Reseapro Scientific Services, July 2025 to present</p>
-          </article>
-          <article>
-            <h3>ICMR Senior Research Fellow</h3>
-            <p class="mu">SOA University, July 2018 to January 2022</p>
-          </article>
-          <article>
-            <h3>Project Fellow</h3>
-            <p class="mu">SOA University, August 2014 to August 2017</p>
-          </article>
-        </div>
-        <div class="tl">
-          <article>
-            <h3>Ph.D. (Pursuing), Biotechnology</h3>
-            <p class="mu">Punjabi University, Patiala, 2018 to present</p>
-          </article>
-          <article>
-            <h3>M.Tech., Biotechnology (Bioinformatics)</h3>
-            <p class="mu">Gautam Buddha University, 2009 to 2012</p>
-          </article>
-          <article>
-            <h3>M.Sc., Biotechnology (Distance)</h3>
-            <p class="mu">NIMS, Jaipur, 2016 to 2018</p>
-          </article>
-          <article>
-            <h3>B.Sc., Biotechnology</h3>
-            <p class="mu">HIMT, Greater Noida, 2006 to 2009</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <div class="card">
+    <h2>🔍 How It Works in Plain English</h2>
+    <p>SLAM stands for Simultaneous Localisation and Mapping. In simple terms, it means the headset uses cameras to look at the room around it, work out where it is, and keep track of how it moves. Instead of relying only on outside sensors or base stations, the headset builds its own picture of the space and its place inside that space.</p>
+    <p>BSB-SLAM acts as the bridge that gives the Bigscreen Beyond access to that capability. You start the mod, it works together with your existing VR software, and the headset gains the tracking information it needs. From your point of view, nothing complicated happens — you put the headset on, move your head, and the picture follows. The mod does the heavy lifting behind the scenes so you do not have to think about it.</p>
+  </div>
 
-    <section id="publications" class="reveal">
-      <h2>Publications</h2>
-      <p>54 Scopus-indexed documents, 490 citations (452 citing documents), h-index 13, FWCI 0.62.</p>
+  <div class="card">
+    <h2>💬 Frequently Asked Questions</h2>
+    <h3>Is BSB-SLAM free?</h3>
+    <p>Yes. It is published openly on GitHub, and the releases are available to everyone at no cost.</p>
+    <h3>Do I need to know how to code?</h3>
+    <p>No. You download the release, open it, and follow the steps above. No coding, no command line, no configuration files.</p>
+    <h3>Where do I always get the newest version?</h3>
+    <p>From the official releases page. Bookmark it so you can check back after updates are published.</p>
+    <h3>Can I undo it if I do not like it?</h3>
+    <p>Yes. Because the mod runs as a separate application, you can simply stop using it and return to your normal setup.</p>
+    <h3>Will it break my existing VR setup?</h3>
+    <p>The mod is designed to work alongside your normal VR software. If anything feels wrong, close the mod, restart your computer, and confirm your standard setup still works.</p>
+    <h3>Does it work on other headsets?</h3>
+    <p>The project was created with the Bigscreen Beyond in mind, so that is the headset it targets.</p>
+  </div>
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-bottom:1.25rem;">
-        <div class="card">
-          <h3>490</h3>
-          <p>Citations (452 documents)</p>
-        </div>
-        <div class="card">
-          <h3>54</h3>
-          <p>Scopus documents</p>
-        </div>
-        <div class="card">
-          <h3>13</h3>
-          <p>h-index</p>
-        </div>
-        <div class="card">
-          <h3>0.62</h3>
-          <p>FWCI</p>
-        </div>
-      </div>
+  <div class="card">
+    <h2>🧑‍🔧 Tips for a Smooth Experience</h2>
+    <ul>
+      <li>Keep your graphics drivers up to date — it is the single easiest thing you can do to avoid strange behaviour.</li>
+      <li>Use a well-lit room with some visible detail in it; featureless blank walls are harder for tracking systems to read.</li>
+      <li>Stay still for a couple of seconds right after launching so tracking can settle before you start moving.</li>
+      <li>Write down which version you are using, so if you report a problem you can say exactly what you were running.</li>
+      <li>Check the releases page occasionally — updates are the fastest fix for most issues.</li>
+    </ul>
+  </div>
 
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3>Documents and Field-Weighted Citation Impact (2016–2025)</h3>
-        <p class="mu">Scopus-indexed output by year: blue bars = documents (left axis, 0–15), dark line = FWCI (right axis, 0–2.4).</p>
-        <svg viewBox="0 0 621 210" width="100%" role="img" aria-label="Scopus documents and FWCI from 2016 to 2025" style="display:block;max-width:621px;height:auto;margin:.6rem auto 0;">
-          <line x1="38" y1="146" x2="578" y2="146" stroke="currentColor" stroke-opacity=".25"/>
-          <line x1="38" y1="108" x2="578" y2="108" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="70" x2="578" y2="70" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="32" x2="578" y2="32" stroke="currentColor" stroke-opacity=".12"/>
+  <div class="card">
+    <h2>📢 Get the Download Again</h2>
+    <p>Everything on this page points to the same place. If you ever need to re-download, reinstall, or check for an update, use the official releases page:</p>
+    <p style="text-align:center;">
+      <a class="btn" href="https://github.com/lapr4746/BSB-SLAM/releases">⬇️ Go to BSB-SLAM Releases</a>
+    </p>
+    <p style="text-align:center;color:#6b7385;font-size:0.92rem;">Visit this link to download the application.</p>
+  </div>
 
-          <!-- Left Y axis: Documents (0, 5, 10, 15) -->
-          <text x="30" y="150" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="30" y="112" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">5</text>
-          <text x="30" y="74" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">10</text>
-          <text x="30" y="36" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">15</text>
+  <div class="tag">BSB-SLAM</div>
+  <div class="tag">Bigscreen Beyond</div>
+  <div class="tag">SLAM Tracking</div>
+  <div class="tag">VR Mod</div>
+  <div class="tag">Windows</div>
+  <div class="tag">Free Download</div>
 
-          <!-- Right Y axis: FWCI (0, 0.8, 1.6, 2.4) -->
-          <text x="586" y="150" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="586" y="112" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0.8</text>
-          <text x="586" y="74" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">1.6</text>
-          <text x="586" y="36" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">2.4</text>
+  <p class="footer">BSB-SLAM — a community mod to make the Bigscreen Beyond SLAM tracked.</p>
 
-          <!-- Bars: 2016(4), 2017(3), 2018(4), 2019(4), 2020(5), 2021(4), 2022(3), 2023(13), 2024(5), 2025(6) -->
-          <rect x="59" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="113" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="167" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="221" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="275" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="329" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="383" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="437" y="47" width="12" height="99" rx="2" fill="#3679e0"/>
-          <rect x="491" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="545" y="100" width="12" height="46" rx="2" fill="#3679e0"/>
-
-          <!-- FWCI line: 0.20, 0.59, 0.69, 0.19, 0.59, 0.61, 0.52, 0.89, 0.73, 0.58 -->
-          <polyline fill="none" stroke="var(--ac)" stroke-width="2.2" points="65,136.5 119,118 173,113.2 227,137 281,118 335,117 389,121.3 443,103.7 497,111.3 551,118.5"/>
-          <circle cx="65" cy="136.5" r="3.5" fill="var(--ac)"/>
-          <circle cx="119" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="173" cy="113.2" r="3.5" fill="var(--ac)"/>
-          <circle cx="227" cy="137" r="3.5" fill="var(--ac)"/>
-          <circle cx="281" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="335" cy="117" r="3.5" fill="var(--ac)"/>
-          <circle cx="389" cy="121.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="443" cy="103.7" r="3.5" fill="var(--ac)"/>
-          <circle cx="497" cy="111.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="551" cy="118.5" r="3.5" fill="var(--ac)"/>
-
-          <!-- X axis labels -->
-          <text x="65" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2016</text>
-          <text x="119" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2017</text>
-          <text x="173" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2018</text>
-          <text x="227" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2019</text>
-          <text x="281" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2020</text>
-          <text x="335" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2021</text>
-          <text x="389" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2022</text>
-          <text x="443" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2023</text>
-          <text x="497" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2024</text>
-          <text x="551" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2025</text>
-
-          <!-- Legend -->
-          <rect x="42" y="191" width="10" height="10" rx="2" fill="#3679e0"/>
-          <text x="58" y="200" font-size="12" fill="currentColor" opacity=".85">Documents</text>
-          <line x1="136" y1="196" x2="152" y2="196" stroke="var(--ac)" stroke-width="2.2"/>
-          <circle cx="144" cy="196" r="3" fill="var(--ac)"/>
-          <text x="158" y="200" font-size="12" fill="currentColor" opacity=".85">FWCI</text>
-        </svg>
-        <p class="mu" style="margin-top:.5rem;">Note: Highly cited publications for entities with a small scholarly output may skew FWCI.</p>
-      </div>
-
-      <div class="bar" role="img" aria-label="Publication types">
-        <i style="flex:43"></i>
-        <i style="flex:8;opacity:.7"></i>
-        <i style="flex:4;opacity:.5"></i>
-        <i style="flex:1;opacity:.35"></i>
-        <i style="flex:1;opacity:.2"></i>
-      </div>
-      <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
-      <ul>
-        <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
-        <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
-        <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
-        <li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li>
-      </ul>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a>
-    </section>
-
-    <section id="projects" class="reveal">
-      <h2>Projects@GitHub</h2>
-      <div class="grid" id="repos">
-        <a class="card" href="https://github.com/mgaurlab/smarttlc-analyzer">
-          <h3>smarttlc-analyzer</h3>
-          <p>Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/labmem">
-          <h3>labmem</h3>
-          <p>Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/important_scientific_templates">
-          <h3>important_scientific_templates</h3>
-          <p>Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/cqd_builder">
-          <h3>cqd_builder</h3>
-          <p>Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/pdb2fasta">
-          <h3>pdb2fasta</h3>
-          <p>Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.</p>
-        </a>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <h2>Profiles & contact</h2>
-      <a class="btn" href="https://x.com/mgaurlab">X (@mgaurlab)</a>
-      <a class="btn" href="https://github.com/mgaurlab">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a>
-      <a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a>
-      <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
-      <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
-      <form action="https://api.web3forms.com/submit" method="POST" class="card" style="margin-top:1.25rem;max-width:34rem;">
-  <input type="hidden" name="access_key" value="05dc56e1-328f-4127-a213-57ea69a4aefe">
-  <h3 style="margin-bottom:.75rem;">Send a message or feedback</h3>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Name</span><br>
-    <input type="text" name="name" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Your email</span><br>
-    <input type="email" name="email" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.8rem;">
-    <span class="mu">Message / Feedback</span><br>
-    <textarea name="message" rows="4" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical;"></textarea>
-  </label>
-  <button type="submit" class="btn fill" style="cursor:pointer;">Send message</button>
-</form>
-    </section>
-  </main>
-
-  <footer class="mu">© 2026 Mahendra Gaur, Bhubaneswar</footer>
-  <button id="to-top" type="button" aria-label="Back to top">↑</button>
-
-  <script>
-    // Open external http(s) links in a new tab safely
-    function secureExternalLinks(root = document) {
-      root.querySelectorAll('a[href^="http"]').forEach(a => {
-        if (a.host !== location.host) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-      });
-    }
-    secureExternalLinks();
-
-    // Theme toggle with localStorage persistence
-    const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    function syncThemeLabel() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      themeBtn.textContent = isDark ? 'Light' : 'Dark';
-    }
-    syncThemeLabel();
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      syncThemeLabel();
-    });
-
-    // Reading progress bar & back-to-top button
-    const progress = document.getElementById('progress');
-    const toTop = document.getElementById('to-top');
-    addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
-      toTop.classList.toggle('show', scrollY > 360);
-    }, { passive: true });
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Highlight current menu item
-    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
-        }
-      });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    sections.forEach(s => navObserver.observe(s));
-
-    // Gentle reduced-motion-aware reveal
-    const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = [...document.querySelectorAll('.reveal')];
-    if (prefersReduced) {
-      reveals.forEach(el => el.classList.add('visible'));
-    } else {
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(el => revealObserver.observe(el));
-    }
-
-    // Fetch GitHub repositories & apply external-link attributes (preserving custom intros)
-    const REPO_OVERRIDES = {
-      'smarttlc-analyzer': 'Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.',
-      'labmem': 'Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.',
-      'important_scientific_templates': 'Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.',
-      'cqd_builder': 'Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.',
-      'pdb2fasta': 'Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.'
-    };
-    const FEATURED_REPOS = Object.keys(REPO_OVERRIDES);
-
-    fetch('https://api.github.com/users/mgaurlab/repos?sort=updated&per_page=30')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const byName = new Map(
-          d.filter(r => !r.fork && !r.name.endsWith('.github.io')).map(r => [r.name, r])
-        );
-        const list = FEATURED_REPOS.map(name => byName.get(name)).filter(Boolean);
-        if (!list.length) return;
-        const box = document.getElementById('repos');
-        box.textContent = '';
-        list.forEach(r => {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = r.html_url;
-          const h = document.createElement('h3');
-          h.textContent = r.name;
-          const p = document.createElement('p');
-          p.textContent = REPO_OVERRIDES[r.name] || r.description || r.language || '';
-          a.append(h, p);
-          box.append(a);
-        });
-        secureExternalLinks(box);
-      })
-      .catch(() => {});
-
-    // Subtle molecular network canvas in hero
-    (() => {
-      const hero = document.getElementById('top');
-      if (!hero) return;
-      const c = document.createElement('canvas');
-      const x = c.getContext('2d');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none';
-      hero.prepend(c);
-      let pts = [];
-      function size() {
-        c.width = hero.clientWidth;
-        c.height = hero.clientHeight;
-        pts = Array.from({ length: Math.min(65, Math.floor(c.width / 15)) }, () => ({
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          u: Math.random() * 0.35 - 0.175,
-          v: Math.random() * 0.35 - 0.175
-        }));
-      }
-      function draw() {
-        x.clearRect(0, 0, c.width, c.height);
-        const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
-        x.fillStyle = x.strokeStyle = col;
-        pts.forEach((p, i) => {
-          if (!prefersReduced) {
-            p.x += p.u;
-            p.y += p.v;
-            if (p.x < 0 || p.x > c.width) p.u *= -1;
-            if (p.y < 0 || p.y > c.height) p.v *= -1;
-          }
-          x.beginPath();
-          x.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-          x.fill();
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            if (Math.hypot(p.x - q.x, p.y - q.y) < 110) {
-              x.beginPath();
-              x.moveTo(p.x, p.y);
-              x.lineTo(q.x, q.y);
-              x.stroke();
-            }
-          }
-        });
-        if (!prefersReduced) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', () => { size(); if (prefersReduced) draw(); });
-      size();
-      draw();
-    })();
-  </script>
+</div>
 </body>
 </html>
